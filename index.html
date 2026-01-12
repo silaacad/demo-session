@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Making Plans & Invitations - B1 English Lesson</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #4f6df5, #3a56d5);
+            color: white;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #ffdd40;
+        }
+        
+        .slide-indicator {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .content-area {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        .slide-container {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            color: #2d3748;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+        
+        .slide-title.accent {
+            color: #4f6df5;
+        }
+        
+        .slide-subtitle {
+            font-size: 22px;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .content {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .highlight-box {
+            background-color: #f0f7ff;
+            border-left: 6px solid #4f6df5;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+        
+        .example-box {
+            background-color: #f9f9ff;
+            border: 2px solid #e2e8ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .example-title {
+            font-weight: 700;
+            color: #4f6df5;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .example {
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+        
+        .interactive-activity {
+            background: linear-gradient(to right, #ffdd40, #ffb347);
+            padding: 25px;
+            border-radius: 16px;
+            margin: 25px 0;
+            color: #333;
+        }
+        
+        .activity-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #222;
+        }
+        
+        .role-play-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .button {
+            background-color: #4f6df5;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .button:hover {
+            background-color: #3a56d5;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(79, 109, 245, 0.3);
+        }
+        
+        .button-next {
+            margin-top: 20px;
+            align-self: flex-end;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            border-top: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+        
+        .nav-button {
+            background-color: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-button:hover:not(:disabled) {
+            background-color: #4f6df5;
+            color: white;
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .icon {
+            font-size: 24px;
+        }
+        
+        .speech-bubble {
+            position: relative;
+            background-color: #f1f8ff;
+            padding: 20px;
+            border-radius: 18px;
+            margin: 15px 0;
+            border: 2px solid #dbeafe;
+        }
+        
+        .speech-bubble:before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid #dbeafe;
+        }
+        
+        .speaker {
+            font-weight: 700;
+            color: #4f6df5;
+            margin-bottom: 5px;
+        }
+        
+        .practice-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 15px 0;
+        }
+        
+        .practice-card i {
+            font-size: 32px;
+            color: #4f6df5;
+        }
+        
+        .timer {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .vocab-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .vocab-item {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #4f6df5;
+        }
+        
+        .vocab-word {
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .vocab-meaning {
+            color: #4a5568;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .slide-title {
+                font-size: 32px;
+            }
+            
+            .content {
+                font-size: 18px;
+            }
+            
+            .header, .navigation {
+                padding: 20px;
+            }
+            
+            .slide-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-calendar-check"></i>
+                <span>English Social Club</span>
+            </div>
+            <div class="slide-indicator">
+                Slide <span id="current-slide">1</span> of <span id="total-slides">8</span>
+            </div>
+        </div>
+        
+        <div class="content-area">
+            <div class="slide-container">
+                <!-- Slide 1 -->
+                <div class="slide active" id="slide1">
+                    <h1 class="slide-title">Making Plans & <span class="accent">Invitations</span></h1>
+                    <p class="slide-subtitle">B1 English Lesson - Social English for Real Life</p>
+                    
+                    <div class="content">
+                        <p>Welcome to our lesson on making plans and invitations! Today you'll learn how to:</p>
+                        
+                        <div class="highlight-box">
+                            <p><i class="fas fa-check-circle" style="color: #4f6df5; margin-right: 10px;"></i> Invite people to activities</p>
+                            <p><i class="fas fa-check-circle" style="color: #4f6df5; margin-right: 10px;"></i> Accept and decline invitations politely</p>
+                            <p><i class="fas fa-check-circle" style="color: #4f6df5; margin-right: 10px;"></i> Suggest alternative plans</p>
+                            <p><i class="fas fa-check-circle" style="color: #4f6df5; margin-right: 10px;"></i> Make arrangements for time and place</p>
+                        </div>
+                        
+                        <p>Get ready for interactive activities, role-plays, and useful phrases you can use immediately!</p>
+                    </div>
+                    
+                    <div class="interactive-activity">
+                        <h3 class="activity-title"><i class="fas fa-lightbulb"></i> Warm-up Question</h3>
+                        <p>Think about your last social plan. How did you invite your friends? What phrases did you use?</p>
+                    </div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Let's Begin! <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="slide" id="slide2">
+                    <h1 class="slide-title">Useful <span class="accent">Vocabulary</span></h1>
+                    <p class="slide-subtitle">Words and phrases for social planning</p>
+                    
+                    <div class="vocab-list">
+                        <div class="vocab-item">
+                            <div class="vocab-word">To hang out</div>
+                            <div class="vocab-meaning">To spend time together informally</div>
+                        </div>
+                        <div class="vocab-item">
+                            <div class="vocab-word">To catch up</div>
+                            <div class="vocab-meaning">To talk about what's happened since you last met</div>
+                        </div>
+                        <div class="vocab-item">
+                            <div class="vocab-word">To grab a bite</div>
+                            <div class="vocab-meaning">To get something to eat (informal)</div>
+                        </div>
+                        <div class="vocab-item">
+                            <div class="vocab-word">To be up for something</div>
+                            <div class="vocab-meaning">To want to do something</div>
+                        </div>
+                        <div class="vocab-item">
+                            <div class="vocab-word">To be tied up</div>
+                            <div class="vocab-meaning">To be busy/unavailable</div>
+                        </div>
+                        <div class="vocab-item">
+                            <div class="vocab-word">To pencil in</div>
+                            <div class="vocab-meaning">To tentatively schedule something</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content">
+                        <p>These informal phrases are commonly used when making plans with friends. Try using them in sentences!</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">Practice Time!</div>
+                        <p class="example">"I'd love to <strong>catch up</strong> soon. Are you <strong>up for</strong> grabbing a coffee?"</p>
+                        <p class="example">"Sorry, I'm <strong>tied up</strong> this weekend. Can we <strong>pencil in</strong> something for next week?"</p>
+                    </div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Next: Making Invitations <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="slide" id="slide3">
+                    <h1 class="slide-title">Making <span class="accent">Invitations</span></h1>
+                    <p class="slide-subtitle">How to invite people in English</p>
+                    
+                    <div class="content">
+                        <p>There are different ways to invite someone, from formal to informal. Match the situation to the type of invitation!</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">Direct Invitations</div>
+                        <p class="example">"Do you want to see a movie this weekend?"</p>
+                        <p class="example">"Would you like to come to my party on Saturday?"</p>
+                        <p class="example">"I'm going to the new café. Do you want to join me?"</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">Indirect/Suggestive Invitations</div>
+                        <p class="example">"We should hang out sometime soon."</p>
+                        <p class="example">"I was thinking of trying that new restaurant. It would be fun to go together."</p>
+                        <p class="example">"It's been ages since we caught up properly."</p>
+                    </div>
+                    
+                    <div class="interactive-activity">
+                        <h3 class="activity-title"><i class="fas fa-comments"></i> Speaking Practice</h3>
+                        <p>Turn to a partner and invite them to do something this weekend. Use one direct and one indirect invitation.</p>
+                        <div class="timer">2 minutes</div>
+                    </div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Next: Accepting & Declining <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 4 -->
+                <div class="slide" id="slide4">
+                    <h1 class="slide-title">Accepting & <span class="accent">Declining</span></h1>
+                    <p class="slide-subtitle">How to respond to invitations politely</p>
+                    
+                    <div class="content">
+                        <p>It's important to know how to accept and decline invitations politely. Here are some useful phrases:</p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <i class="fas fa-thumbs-up"></i>
+                        <div>
+                            <h3>Accepting Enthusiastically</h3>
+                            <p>"That sounds great! I'd love to."</p>
+                            <p>"Absolutely! What time should I be there?"</p>
+                            <p>"I'd be delighted! Thanks for inviting me."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <i class="fas fa-thumbs-down"></i>
+                        <div>
+                            <h3>Declining Politely (with reason)</h3>
+                            <p>"I'd really like to, but I already have plans."</p>
+                            <p>"Thanks so much for inviting me, but I'm afraid I can't make it."</p>
+                            <p>"I wish I could, but I'm busy that day. Maybe another time?"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Important:</strong> When you decline an invitation, it's polite to give a brief reason and possibly suggest an alternative.</p>
+                    </div>
+                    
+                    <div class="speech-bubble">
+                        <div class="speaker">Alex:</div>
+                        <p>"Hey, do you want to go to the cinema on Friday?"</p>
+                        
+                        <div class="speaker">Sam (declining politely):</div>
+                        <p>"Thanks for asking, but I have to work late on Friday. How about Saturday instead?"</p>
+                    </div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Next: Role Play Time <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 5 -->
+                <div class="slide" id="slide5">
+                    <h1 class="slide-title">Role Play <span class="accent">Activity</span></h1>
+                    <p class="slide-subtitle">Practice making and responding to invitations</p>
+                    
+                    <div class="interactive-activity">
+                        <h3 class="activity-title"><i class="fas fa-users"></i> Pair Work - 8 minutes</h3>
+                        <p>Work with a partner. One person is A, the other is B. Follow the instructions on your card.</p>
+                    </div>
+                    
+                    <div class="role-play-card">
+                        <h3><i class="fas fa-user" style="color: #4f6df5;"></i> Person A</h3>
+                        <p>You want to invite your friend to:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                            <li>See a new exhibition at the art gallery</li>
+                            <li>Try the new Italian restaurant that just opened</li>
+                            <li>Go hiking in the mountains this weekend</li>
+                        </ul>
+                        <p>Start the conversation and invite your friend to one of these activities.</p>
+                    </div>
+                    
+                    <div class="role-play-card">
+                        <h3><i class="fas fa-user" style="color: #ff6b6b;"></i> Person B</h3>
+                        <p>You are busy this weekend but free next weekend. Respond to your friend's invitation:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                            <li>Decline politely for this weekend</li>
+                            <li>Give a reason (you have family visiting)</li>
+                            <li>Suggest an alternative time (next weekend)</li>
+                        </ul>
+                        <p>Try to find a time that works for both of you.</p>
+                    </div>
+                    
+                    <div class="timer">8 minutes</div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Next: Making Arrangements <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 6 -->
+                <div class="slide" id="slide6">
+                    <h1 class="slide-title">Making <span class="accent">Arrangements</span></h1>
+                    <p class="slide-subtitle">Deciding on time, place, and details</p>
+                    
+                    <div class="content">
+                        <p>Once someone accepts your invitation, you need to make specific arrangements. Here are key questions to ask:</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">Time & Date</div>
+                        <p class="example">"What day works best for you?"</p>
+                        <p class="example">"Is Friday evening good for you, or would Saturday be better?"</p>
+                        <p class="example">"What time should we meet?"</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">Place & Meeting Point</div>
+                        <p class="example">"Where shall we meet?"</p>
+                        <p class="example">"Do you want me to pick you up?"</p>
+                        <p class="example">"Shall we meet at the train station or at the restaurant?"</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">Confirming Details</div>
+                        <p class="example">"So, just to confirm: we're meeting at 7 pm outside the cinema?"</p>
+                        <p class="example">"I'll text you on Friday to confirm everything."</p>
+                        <p class="example">"Do you have my number in case anything changes?"</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Pro tip:</strong> Always confirm plans the day before or on the day itself to make sure nothing has changed!</p>
+                    </div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Next: Real-life Practice <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 7 -->
+                <div class="slide" id="slide7">
+                    <h1 class="slide-title">Real-life <span class="accent">Practice</span></h1>
+                    <p class="slide-subtitle">Putting it all together in conversations</p>
+                    
+                    <div class="content">
+                        <p>Let's look at a complete example conversation and identify the different parts:</p>
+                    </div>
+                    
+                    <div class="speech-bubble">
+                        <div class="speaker">Jamie:</div>
+                        <p>"Hey Maria, I heard there's a new Korean restaurant opening downtown. We should check it out!" <em>(Indirect invitation)</em></p>
+                        
+                        <div class="speaker">Maria:</div>
+                        <p>"Oh, I love Korean food! That sounds great. When were you thinking?" <em>(Accepting)</em></p>
+                        
+                        <div class="speaker">Jamie:</div>
+                        <p>"How about this Friday evening? Are you free?" <em>(Specific invitation)</em></p>
+                        
+                        <div class="speaker">Maria:</div>
+                        <p>"Friday works for me. What time?" <em>(Asking for details)</em></p>
+                        
+                        <div class="speaker">Jamie:</div>
+                        <p>"Is 7:30 okay? We could meet outside the restaurant." <em>(Making arrangements)</em></p>
+                        
+                        <div class="speaker">Maria:</div>
+                        <p>"Perfect! 7:30 on Friday outside the new Korean restaurant. I'll see you then!" <em>(Confirming)</em></p>
+                    </div>
+                    
+                    <div class="interactive-activity">
+                        <h3 class="activity-title"><i class="fas fa-tasks"></i> Your Turn!</h3>
+                        <p>Create your own conversation with a partner. Include:</p>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>An invitation (direct or indirect)</li>
+                            <li>Accepting or declining politely</li>
+                            <li>Making arrangements (time, place)</li>
+                            <li>Confirming the plan</li>
+                        </ol>
+                        <div class="timer">5 minutes</div>
+                    </div>
+                    
+                    <button class="button button-next" onclick="nextSlide()">
+                        Next: Summary & Review <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slide 8 -->
+                <div class="slide" id="slide8">
+                    <h1 class="slide-title">Lesson <span class="accent">Summary</span></h1>
+                    <p class="slide-subtitle">Key takeaways and practice ideas</p>
+                    
+                    <div class="content">
+                        <p>Great work! Today you've learned how to make plans and invitations in English. Let's review the key points:</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h3 style="margin-bottom: 15px;">Key Phrases to Remember:</h3>
+                        <div class="practice-card">
+                            <i class="fas fa-bullhorn"></i>
+                            <div>
+                                <p><strong>Making invitations:</strong> "Do you want to...", "Would you like to...", "We should..."</p>
+                            </div>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <p><strong>Accepting:</strong> "That sounds great!", "I'd love to!", "Thanks for inviting me!"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <p><strong>Declining politely:</strong> "I'd like to, but...", "Thanks, but I can't make it", "Maybe another time?"</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content">
+                        <h3 style="margin-bottom: 15px;">Practice ideas for this week:</h3>
+                        <ul style="margin-left: 20px; font-size: 19px;">
+                            <li>Invite a classmate for coffee after class</li>
+                            <li>Plan a weekend activity with a friend in English</li>
+                            <li>Watch a TV show and listen for invitation phrases</li>
+                            <li>Write three invitation texts in English (you don't have to send them!)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="interactive-activity">
+                        <h3 class="activity-title"><i class="fas fa-star"></i> Well done!</h3>
+                        <p>You've completed the lesson on making plans and invitations. Keep practicing these phrases in real situations!</p>
+                        <p style="margin-top: 10px;"><strong>Homework:</strong> Make one social plan in English this week and tell your teacher about it next class!</p>
+                    </div>
+                    
+                    <button class="button" onclick="restartPresentation()">
+                        <i class="fas fa-redo"></i> Review Lesson Again
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-button" id="prev-btn" onclick="prevSlide()" disabled>
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            
+            <div style="display: flex; gap: 10px;">
+                <button class="nav-button" onclick="goToSlide(1)">
+                    <i class="fas fa-home"></i> Start
+                </button>
+                <button class="nav-button" onclick="goToSlide(5)">
+                    <i class="fas fa-theater-masks"></i> Role Play
+                </button>
+            </div>
+            
+            <button class="nav-button" id="next-btn" onclick="nextSlide()">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+        
+        // Initialize slide indicator
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function updateSlide() {
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                document.getElementById(`slide${i}`).classList.remove('active');
+            }
+            
+            // Show current slide
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+            
+            // Update slide indicator
+            document.getElementById('current-slide').textContent = currentSlide;
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = currentSlide === 1;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        function goToSlide(slideNumber) {
+            currentSlide = slideNumber;
+            updateSlide();
+        }
+        
+        function restartPresentation() {
+            currentSlide = 1;
+            updateSlide();
+        }
+        
+        // Initialize the presentation
+        updateSlide();
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+        
+        // Add click animation to buttons
+        document.querySelectorAll('.button, .nav-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
